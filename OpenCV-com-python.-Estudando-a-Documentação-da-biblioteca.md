@@ -17,7 +17,7 @@ O segundo argumento é o mais complexo. Basicamente, existem três possibilidade
 
 Então, vamos ver um exemplo para isso ficar mais claro.
 
-`
+```
 import cv2
 
 #quando a imagem estiver no mesmo diretorio que seu programa
@@ -26,4 +26,4 @@ import cv2
 image_gray = cv2.imread('foto.jpg', cv2.IMREAD_GRAYSCALE)
 image_color = cv2.imread('foto.jpg') #o valor padrão de leitura é cv2.IMREAD_COLOR
 image_alpha = cv2.imread('foto.jpg', -1) 
-`
+```
