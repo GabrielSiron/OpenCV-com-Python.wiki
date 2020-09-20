@@ -9,8 +9,21 @@ Essa função é usada para ler imagens. Ela recebe dois argumentos:
 1. o diretório onde a imagem se encontra, que é o endereço onde sua imagem está alocada (algo como C:\Users\Downloads...).
 2. o modo de leitura da imagem.
 
-O segundo argumento é o mais complexo. Basicamente, existem três formas de ler uma imagem com `imread()`, e elas são:
+O segundo argumento é o mais complexo. Basicamente, existem três possibilidades de argumentos para `imread()`, e eles são:
 
-* cv2.IMREAD_COLOR. Quando passado como argumento, qualquer transparência que sua imagem possua será perdida. A imagem é carregada em BGR (padrão de cor da biblioteca OpenCV). 
-* cv2.IMREAD_GRAYSCALE. Carrega a imagem em escala de cinza.
-* cv2.IMREAD_UNCHANGED. Carrega a imagem em BGR, mas conserva a transparência dos pixels (a imagem é carregada com um canal alfa, ou 'Alpha Channel').
+* cv2.IMREAD_COLOR. Quando passado como argumento, qualquer transparência que sua imagem possua será perdida. A imagem é carregada em BGR (padrão de cor da biblioteca OpenCV). [cv2.IMREAD_COLOR equivale a 1]
+* cv2.IMREAD_GRAYSCALE. Carrega a imagem em escala de cinza. [cv2.IMREAD_GRAYSCALE equivale a 0]
+* cv2.IMREAD_UNCHANGED. Carrega a imagem em BGR, mas conserva a transparência dos pixels (a imagem é carregada com um canal alfa, ou 'Alpha Channel'). [cv2.IMREAD_UNCHANGED equivale a -1]
+
+Então, vamos ver um exemplo para isso ficar mais claro.
+
+`
+import cv2
+
+#quando a imagem estiver no mesmo diretorio que seu programa
+#não é necessário especificar o diretorio completo.
+
+image_gray = cv2.imread('foto.jpg', cv2.IMREAD_GRAYSCALE)
+image_color = cv2.imread('foto.jpg') #o valor padrão de leitura é cv2.IMREAD_COLOR
+image_alpha = cv2.imread('foto.jpg', -1) 
+`
