@@ -1,4 +1,4 @@
-# Lendo uma imagem
+# Comandos Iniciais - OpenCV
 
 
 O objetivo aqui é aprender a usar as ferramentas iniciais da biblioteca OpenCV (biblioteca utilizada para desenvolver códigos com Visão Computacional). Vamos começar do básico, ler uma imagem estática. E, para isso, utilizaremos a função `imread()`.
@@ -30,7 +30,25 @@ import cv2
 #quando a imagem estiver no mesmo diretorio que seu programa
 #não é necessário especificar o diretorio completo.
 
-image_gray = cv2.imread('foto.jpg', cv2.IMREAD_GRAYSCALE)
-image_color = cv2.imread('foto.jpg') #o valor padrão de leitura é cv2.IMREAD_COLOR
-image_alpha = cv2.imread('foto.jpg', -1) 
+image_gray = cv2.imread('photo.jpg', cv2.IMREAD_GRAYSCALE)
+image_color = cv2.imread('photo.jpg') #o valor padrão de leitura é cv2.IMREAD_COLOR
+image_alpha = cv2.imread('photo.jpg', -1) 
+```
+
+## cv2.imshow()
+
+
+A função `imshow()` é utilizada para mostrar imagens na tela. Assim como a `imread()`, passamos apenas dois argumentos para a função, e eles são:
+
+* o nome que você deseja dar a janela criada (em str).
+* e a imagem, ou melhor, a variável que contém a imagem.
+
+Veja o exemplo a seguir:
+
+```
+import cv2
+
+cv2.image = cv2.imread('photo.jpg')
+cv2.imshow('image', image)
+cv2.waitKey(0)
 ```
