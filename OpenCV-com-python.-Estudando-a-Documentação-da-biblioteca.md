@@ -1,4 +1,4 @@
-# Comandos Iniciais - OpenCV
+# Trabalhando com imagens estáticas
 
 
 O objetivo aqui é aprender a usar as ferramentas iniciais da biblioteca OpenCV (biblioteca utilizada para desenvolver códigos com Visão Computacional). Vamos começar do básico, ler uma imagem estática. E, para isso, utilizaremos a função `imread()`.
@@ -48,7 +48,17 @@ Veja o exemplo a seguir:
 ```
 import cv2
 
-cv2.image = cv2.imread('photo.jpg')
+image = cv2.imread('photo.jpg')
 cv2.imshow('image', image)
 cv2.waitKey(0)
+cv2.destroyAllWindows()
 ```
+Apareceram duas funções novas: waitKey() e destroyAllWindows(). São funções bem simples e vamos explicá-las agora. 
+
+## cv2.waitKey()
+
+O nome é bem sugetivo. Essa função espera, durante um intervalo de tempo, uma tecla ser pressionada. Esse tempo em contado em milissegundos. Quando o argumento passado é `0`, ela espera indefinidamente alguma tecla ser pressionada. Essa espera torna possível ao usuário a visualização da imagem plotada, pois o programa executa numa escala de tempo muito baixa. Não dá pra acompanhar o computador, logo a gente precisa dar esse "delay" na execução.
+
+## cv2.destroyAllWindows()
+
+Outro nome bastante sugestivo. Essa função "destrói" (fecha) todas as janelas que o openCV abrir. É particularmente útil no final dos códigos, quando o programa deve encerrar a execução. Se você não utilizar, as janelas continuarão abertas e você terá que fechá-las manualmente.
